@@ -6,6 +6,26 @@ squad at the end wins.
 
 Built with React + TypeScript (Vite, Tailwind), FastAPI, MySQL 8 and WebSockets.
 
+![Live bidding in a four-manager room](docs/demo.gif)
+
+## Screenshots
+
+**The auction.** A bidding war for Pat Cummins. Late bids put the clock back, the feed updates
+live, and you only see your own purse.
+
+![Auction screen](docs/auction.png)
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/lobby.png" alt="Lobby with four managers ready"><br><b>Lobby.</b> Share the code, everyone readies up, the host starts.</td>
+    <td width="50%"><img src="docs/results.png" alt="Final standings"><br><b>Results.</b> Squads are scored on ratings and role balance.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/landing.png" alt="Home page"><br><b>Home.</b> Sign in or create an account.</td>
+    <td width="50%" align="center"><img src="docs/mobile.png" alt="Bidding on a phone" width="260"><br><b>Phone.</b> The whole game works on mobile.</td>
+  </tr>
+</table>
+
 ## Running it
 
 With Docker:

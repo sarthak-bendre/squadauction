@@ -63,11 +63,12 @@ class Bot:
         elif self.me not in lot["passed_team_ids"]:
             await ws.send(json.dumps({"type": "pass", "lot_id": lot["id"]}))
 
-    async def run(self, code: str, username: str, password: str) -> None:
+    async def run(self, code: str, username: str, password: str, team: str | None = None) -> None:
         async with httpx.AsyncClient(base_url=self.api, timeout=10) as http:
             tok = (await http.post("/auth/login", json={"username": username, "password": password})).raise_for_status().json()["access_token"]
             headers = {"Authorization": f"Bearer {tok}"}
-            room = (await http.post("/rooms/join", json={"code": code}, headers=headers)).raise_for_status().json()
+            join = {"code": code, **({"team_name": team} if team else {})}
+            room = (await http.post("/rooms/join", json=join, headers=headers)).raise_for_status().json()
             room_id = room["room_id"]
             ticket = (await http.post(f"/rooms/{room_id}/ws-ticket", headers=headers)).raise_for_status().json()["ticket"]
         # behind nginx the API is under /api but sockets are at /ws
@@ -118,10 +119,11 @@ def main() -> None:
     p.add_argument("code")
     p.add_argument("--user", default="rohan")
     p.add_argument("--password", default="squad-demo-2027")
+    p.add_argument("--team", help="team name to join with")
     p.add_argument("--api", default="http://127.0.0.1:8000")
     p.add_argument("--aggression", type=float, default=0.6)
     a = p.parse_args()
-    asyncio.run(Bot(a.api, a.aggression).run(a.code.upper(), a.user, a.password))
+    asyncio.run(Bot(a.api, a.aggression).run(a.code.upper(), a.user, a.password, a.team))
 
 
 if __name__ == "__main__":
