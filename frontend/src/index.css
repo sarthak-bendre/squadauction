@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-outfield: #0e3326;
+  --color-board: #0a241b;
+  --color-board-raised: #12392b;
+  --color-line: #2a5a47;
+  --color-chalk: #f3ecd8;
+  --color-chalk-dim: #a9b8ad;
+  --color-leather: #c8352b;
+  --color-leather-deep: #9e2620;
+  --color-straw: #d9c58b;
+  --color-seam: #6fae8b;
+
+  --font-board: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-outfield text-chalk font-sans antialiased;
+    /* mowing stripes */
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.018) 0 72px,
+      transparent 72px 144px
+    );
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-straw);
+    outline-offset: 2px;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility panel {
+  @apply bg-board border border-line rounded-md;
+}
+@utility field {
+  @apply w-full rounded bg-board-raised border border-line px-3 py-2 text-chalk placeholder:text-chalk-dim/60
+    focus:border-straw focus:outline-none;
+}
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded px-4 py-2 font-bold transition-colors disabled:opacity-40 bg-straw text-board hover:bg-chalk;
+}
+@utility btn-quiet {
+  @apply inline-flex items-center justify-center gap-2 rounded px-4 py-2 font-bold transition-colors disabled:opacity-40 border border-line text-chalk hover:border-chalk-dim;
+}
+@utility btn-bid {
+  @apply inline-flex items-center justify-center gap-2 rounded px-4 py-2 font-bold transition-colors disabled:opacity-40 bg-leather text-chalk hover:bg-leather-deep;
+}
+@utility numerals {
+  font-family: var(--font-board);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes flip-in {
+  from {
+    transform: rotateX(80deg);
+    opacity: 0.2;
+  }
+  to {
+    transform: rotateX(0);
+    opacity: 1;
+  }
+}
+.flip-in {
+  animation: flip-in 260ms ease-out;
+  transform-origin: 50% 0;
+}
